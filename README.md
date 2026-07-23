@@ -1,9 +1,8 @@
-
-# Local Network Port Scanning using Nmap
+# Scan Your Local Network for Open Ports using Nmap
 
 ## Objective
 
-The objective of this project is to learn basic network reconnaissance techniques by discovering devices connected to a local network and identifying open ports using Nmap.
+To learn how to discover devices and open ports on a local network using Nmap and understand network service exposure.
 
 ## Tools Used
 
@@ -11,78 +10,98 @@ The objective of this project is to learn basic network reconnaissance technique
 * Windows 11
 * Command Prompt
 
-## Network Information
+## What is Nmap?
 
-The local system information was obtained using:
+Nmap (Network Mapper) is a free network scanning tool used to identify devices connected to a network and discover open ports and services running on those devices.
+
+## Step 1: Find Network Information
+
+Command used:
 
 ```cmd
 ipconfig
 ```
 
-### Screenshot
+Result:
 
-![IP Configuration](screenshots/ipconfig.png)
+* IPv4 Address: 192.168.1.7
+* Default Gateway (Router): 192.168.1.1
+* Network Range: 192.168.1.0/24
 
----
+## Step 2: Discover Active Devices on the Network
 
-## Discovering Active Devices
-
-The following command was used to identify active devices on the local network:
+Command used:
 
 ```cmd
 nmap -sn 192.168.1.0/24
 ```
 
-### Screenshot
+Purpose:
 
-![Network Scan](screenshots/network-scan.png)
+* Scan the local network.
+* Identify devices that are currently online.
 
-### Observation
+Result:
 
-A total of 6 active devices were detected on the network, including the router and local computer.
+| IP Address  | Description    |
+| ----------- | -------------- |
+| 192.168.1.1 | Router         |
+| 192.168.1.2 | Active Device  |
+| 192.168.1.3 | Active Device  |
+| 192.168.1.4 | Active Device  |
+| 192.168.1.5 | Amazon Device  |
+| 192.168.1.7 | Local Computer |
 
----
+Total active hosts discovered: 6
 
-## Open Port Scan
+## Step 3: Scan Open Ports on Local Computer
 
-The following command was used to scan open ports on the local machine:
+Command used:
 
 ```cmd
 nmap 192.168.1.7
 ```
 
-### Screenshot
+Purpose:
 
-![Port Scan](screenshots/port-scan.png)
+* Identify open TCP ports on the local machine.
 
-### Open Ports Found
+Results:
 
-| Port | Service      |
-| ---- | ------------ |
-| 135  | MSRPC        |
-| 139  | NetBIOS      |
-| 445  | Microsoft-DS |
-| 3306 | MySQL        |
-| 5357 | WSDAPI       |
+| Port | State | Service                 |
+| ---- | ----- | ----------------------- |
+| 135  | Open  | MSRPC                   |
+| 139  | Open  | NetBIOS Session Service |
+| 445  | Open  | Microsoft-DS            |
+| 3306 | Open  | MySQL                   |
+| 5357 | Open  | WSDAPI                  |
 
----
+Several other ports were reported as filtered by the firewall.
 
 ## Understanding the Results
 
-* **Open Ports:** Services actively listening for connections.
-* **Closed Ports:** No service is using the port.
-* **Filtered Ports:** Access is restricted by a firewall.
+### Open Ports
 
----
+Open ports indicate that a service is actively listening for network connections.
+
+Examples:
+
+* Port 445: Windows file sharing service.
+* Port 3306: MySQL database service.
+* Port 5357: Windows device discovery service.
+
+### Filtered Ports
+
+Filtered ports are protected by a firewall, preventing Nmap from determining whether they are open or closed.
 
 ## Outcome
 
-* Learned how to use Nmap for network reconnaissance.
+* Learned basic network reconnaissance using Nmap.
 * Identified devices connected to the local network.
-* Discovered open ports and running services.
-* Understood basic network service exposure concepts.
+* Discovered open ports and services running on a host machine.
+* Understood the concepts of open, closed, and filtered ports.
+* Gained awareness of network service exposure and basic security assessment techniques.
 
 ## Conclusion
 
-This project demonstrates how Nmap can be used to identify active hosts and open ports on a local network. It provides a practical introduction to network scanning and basic cybersecurity concepts.
-
+Nmap is an effective tool for discovering devices and identifying open ports within a local network. This exercise provided practical experience in network reconnaissance and helped understand how services are exposed on networked systems.
